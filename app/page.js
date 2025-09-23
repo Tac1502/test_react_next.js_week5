@@ -4,10 +4,22 @@ import Counter from "./counter";
 import Link from "next/link";
 
 export default function Home() {
+  const postIds = [1, 2, 3];
   return (
     <div className={styles.page}>
-      <Link href="/about">Aboutページに移動</Link>
-      <Counter/>
+      <div>
+        <h1>記事一覧</h1>
+        <ul>
+          {postIds.map((id) => (
+            <li key={id}>
+              <Link href={`/post/${id}`}>記事 {id} を読む</Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+      
+      <Link href="/about">Aboutページへ移動</Link>
+      <counter />
       <main className={styles.main}>
         <Image
           className={styles.logo}
